@@ -4,6 +4,7 @@
 ![Tools](https://img.shields.io/badge/Tools-Python%20%7C%20Tableau%20%7C%20Colab-blue)
 ![Dataset](https://img.shields.io/badge/Dataset-1.000%20Baris-orange)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HW5VDznfc7Pgo0oWQdmv_c1v0aGyp7S6#scrollTo=PyMMoCnHcfSJ)
+[![Tableau Dashboard](https://img.shields.io/badge/Dashboard-Tableau%20Public-E97627?logo=tableau&logoColor=white)](https://public.tableau.com/views/Takehometest_17957478830260/Dashboard12?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 
 Analisis operasional *end-to-end* untuk mengidentifikasi akar masalah keterlambatan pengiriman makanan, mengevaluasi kepatuhan terhadap standar **SLA 60 menit**, dan merumuskan rekomendasi bisnis strategis berbasis data guna meningkatkan akurasi estimasi waktu tiba (*ETA*).
 
@@ -88,7 +89,7 @@ Terdapat korelasi kuat (**0,78**) antara jarak (`distance_km`) dan durasi pengir
 ---
 
 ## Pratinjau Dashboard
-[![Tableau Dashboard](https://img.shields.io/badge/Dashboard-Tableau%20Public-E97627?logo=tableau&logoColor=white)](https://public.tableau.com/views/Takehometest_17957478830260/Dashboard12?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+Visualisasi interaktif dan dashboard lengkap dapat dieksplorasi secara langsung melalui [Tableau Public di sini](https://public.tableau.com/views/Takehometest_17957478830260/Dashboard12?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link).
 
 [Dashboard Prediksi Waktu Pengiriman Makanan] <img width="776" height="422" alt="image" src="https://github.com/user-attachments/assets/d297596b-1f7c-4d05-8144-2ddbf128773b" />
 
