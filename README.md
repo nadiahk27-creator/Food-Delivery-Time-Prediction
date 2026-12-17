@@ -14,7 +14,6 @@ Analisis operasional *end-to-end* untuk mengidentifikasi akar masalah keterlamba
 | Detail | Keterangan |
 | :--- | :--- |
 | **Penulis** | Nadiah Khoiroh |
-| **Program** | Data Analytics Bootcamp — Dibimbing.id (November 2026) |
 | **Sumber Data** | [Food Delivery Time Prediction (Kaggle)]([https://www.kaggle.com/](https://www.kaggle.com/datasets/denkuznetz/food-delivery-time-prediction)) — 1.000 transaksi |
 | **Tools** | Python (`Pandas`, `NumPy`, `Matplotlib`, `Seaborn`), Google Colab, Tableau Public, Google Slides |
 
