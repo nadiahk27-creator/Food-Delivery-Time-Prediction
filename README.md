@@ -1,11 +1,9 @@
-# Food-Delivery-Time-Prediction
-Analisis operasional end-to-end pada 1.000 data pengiriman makanan untuk mengidentifikasi faktor keterlambatan, mengevaluasi kepatuhan SLA 60 menit, serta menyusun rekomendasi bisnis strategis menggunakan Python &amp; Tableau.
-
 # Prediksi Waktu Pengiriman Makanan (Food Delivery Time Prediction)
 
 ![Status](https://img.shields.io/badge/Status-Selesai-brightgreen)
 ![Tools](https://img.shields.io/badge/Tools-Python%20%7C%20Tableau%20%7C%20Colab-blue)
 ![Dataset](https://img.shields.io/badge/Dataset-1.000%20Baris-orange)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1HW5VDznfc7Pgo0oWQdmv_c1v0aGyp7S6#scrollTo=PyMMoCnHcfSJ)
 
 Analisis operasional *end-to-end* untuk mengidentifikasi akar masalah keterlambatan pengiriman makanan, mengevaluasi kepatuhan terhadap standar **SLA 60 menit**, dan merumuskan rekomendasi bisnis strategis berbasis data guna meningkatkan akurasi estimasi waktu tiba (*ETA*).
 
@@ -16,7 +14,7 @@ Analisis operasional *end-to-end* untuk mengidentifikasi akar masalah keterlamba
 | :--- | :--- |
 | **Penulis** | Nadiah Khoiroh |
 | **Program** | Data Analytics Bootcamp — Dibimbing.id (November 2026) |
-| **Sumber Data** | [Food Delivery Time Prediction (Kaggle)](https://www.kaggle.com/) — 1.000 transaksi |
+| **Sumber Data** | [Food Delivery Time Prediction (Kaggle)]([https://www.kaggle.com/](https://www.kaggle.com/datasets/denkuznetz/food-delivery-time-prediction)) — 1.000 transaksi |
 | **Tools** | Python (`Pandas`, `NumPy`, `Matplotlib`, `Seaborn`), Google Colab, Tableau Public, Google Slides |
 
 ---
@@ -29,15 +27,27 @@ Dengan rata-rata tingkat keterlambatan (*delay rate*) mencapai **41,5% (>60 meni
 
 ---
 
-## Pembersihan Data & *Feature Engineering*
-* **Kondisi Awal:** 1.000 baris × 9 kolom (0 data duplikat).
-* **Penanganan *Missing Values*:** Mengisi 3% nilai kosong acak pada 4 kolom menggunakan imputasi **Median** (data numerik) dan **Modus** (data kategorikal).
-* **Penanganan *Outliers*:** Mempertahankan 6 *outlier* ekstrem berdasarkan metode IQR (122–153 menit) karena merupakan skenario nyata yang valid (jarak >14 km, kondisi hujan, dan lalu lintas padat).
-* **Penambahan 4 Fitur Baru (Total 13 Kolom):**
-  * `transit_time_min` — Durasi perjalanan kurir di jalan
-  * `avg_speed_kmh` — Efisiensi kecepatan armada (`distance_km` ÷ durasi perjalanan dalam jam)
-  * `distance_category` — Kategori jarak: **Pendek** (≤5 km), **Sedang** (5–12 km), **Jauh** (>12 km)
-  * `delivery_status` — Status SLA: **Tepat Waktu** (≤60 menit) vs. **Terlambat** (>60 menit)
+## Alur Kerja & Metodologi Analisis (*Step-by-Step Process*)
+Seluruh proses pengolahan data dan kode Python dapat dilihat secara langsung melalui [Google Colab Notebook di sini](https://colab.research.google.com/drive/1HW5VDznfc7Pgo0oWQdmv_c1v0aGyp7S6?usp=sharing).
+
+### 1. Data Loading & Initial Inspection
+* Mengambil dataset langsung melalui `kagglehub` (1.000 baris × 9 kolom).
+* Memeriksa tipe data, statistik deskriptif, duplikasi (0 duplikat), serta distribusi awal variabel numerik dan kategorikal untuk memahami konteks bisnis data.
+
+### 2. Data Cleaning & Keputusan Penanganan Anomali
+* **Imputasi *Missing Values* (bukan *drop*):** Ditemukan 3% nilai kosong acak pada 4 fitur (`Weather`, `Traffic_Level`, `Time_of_Day`, dan `Courier_Experience_yrs`) yang tersebar di baris yang berbeda. Alih-alih menghapus baris (yang berisiko menghilangkan banyak informasi dari total 1.000 data), nilai kosong diisi menggunakan **Median** untuk numerik (lebih tahan terhadap *skewness*/ekstrem) dan **Modus** untuk kategorikal.
+* **Mempertahankan *Outliers* (IQR):** Terdeteksi 6 *outlier* ekstrem pada `delivery_time_min` (122–153 menit). Setelah ditelusuri, seluruhnya adalah **kasus operasional yang valid** (jarak >14 km, kondisi hujan, dan lalu lintas padat), sehingga dipertahankan agar model dan evaluasi risiko SLA tetap mencerminkan realitas di lapangan.
+
+### 3. *Feature Engineering* (9 → 13 Kolom)
+Untuk memperkaya sudut pandang bisnis, ditambahkan 4 fitur turunan baru:
+* `transit_time_min` — Memisahkan waktu tempuh kurir di jalan dari waktu persiapan dapur agar *bottleneck* terlihat jelas.
+* `avg_speed_kmh` — Mengukur efisiensi kecepatan armada (`distance_km` ÷ waktu tempuh dalam jam).
+* `distance_category` — Segmentasi jarak: **Pendek** (≤5 km), **Sedang** (5–12 km), dan **Jauh** (>12 km).
+* `delivery_status` — Label kepatuhan SLA: **Tepat Waktu** (≤60 menit) vs. **Terlambat** (>60 menit).
+
+### 4. Exploratory Data Analysis (EDA) & Validasi Hipotesis
+* **Analisis Korelasi:** Mengukur kekuatan hubungan antar fitur numerik terhadap `delivery_time_min` untuk memisahkan faktor dominan dan faktor minor.
+* **Analisis Segmentasi & Kombinasi Faktor:** Menggabungkan variabel `distance_category`, `weather`, dan `traffic_level` untuk memetakan skenario dengan risiko keterlambatan tertinggi.
 
 ---
 
@@ -48,7 +58,7 @@ Dengan rata-rata tingkat keterlambatan (*delay rate*) mencapai **41,5% (>60 meni
 * **70% dari total waktu pengiriman** dihabiskan di jalan (**39,75 menit** waktu tempuh vs. **16,98 menit** waktu persiapan dapur).
 
 ### 2. Jarak sebagai Pemicu Utama Keterlambatan
-Durasi pengiriman meningkat signifikan dari sekitar **28 menit (1 km)** menjadi **87 menit (20 km)**:
+Terdapat korelasi kuat (**0,78**) antara jarak (`distance_km`) dan durasi pengiriman (`delivery_time_min`), yang meningkat dari sekitar **28 menit (1 km)** menjadi **87 menit (20 km)**:
 
 | Kategori Jarak | Jumlah Pesanan | Tingkat Keterlambatan (>60 menit) | Tingkat Risiko |
 | :--- | :---: | :---: | :---: |
@@ -56,9 +66,13 @@ Durasi pengiriman meningkat signifikan dari sekitar **28 menit (1 km)** menjadi 
 | **Sedang (5–12 km)** | 350 | 21,14% | Sedang |
 | **Jauh (>12 km)** | 402 | **82,59%** | **Sangat Tinggi** |
 
+<img width="679" height="386" alt="image" src="https://github.com/user-attachments/assets/b7d3ce89-fe67-4e5d-8487-7af5fece8c0b" />
+
 ### 3. Dampak Cuaca & Kepadatan Lalu Lintas
 * Kombinasi **Hujan + Lalu Lintas Padat** mencatat rata-rata durasi pengiriman terlama, yakni **77,05 menit**.
 * Pada kondisi **Bersalju (*Snowy*)**, seluruh tingkat lalu lintas melewati batas SLA 60 menit (**61,93–71,73 menit**).
+
+<img width="680" height="388" alt="image" src="https://github.com/user-attachments/assets/da818d70-d079-458f-a313-3009428fad42" />
 
 ---
 
@@ -74,9 +88,8 @@ Durasi pengiriman meningkat signifikan dari sekitar **28 menit (1 km)** menjadi 
 ---
 
 ## Pratinjau Dashboard
-![Dashboard Prediksi Waktu Pengiriman Makanan](screenshots/dashboard-preview.png)
+![Dashboard Prediksi Waktu Pengiriman Makanan](<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/f4bfffc9-074d-4832-a69c-588ca71ba1bb" />)
 
-*(Ganti tautan gambar di atas dengan nama file tangkapan layar dashboard kamu di dalam folder `screenshots/`)*
 
 ---
 
