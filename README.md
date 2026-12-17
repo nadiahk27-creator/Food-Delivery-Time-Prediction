@@ -95,7 +95,6 @@ Terdapat korelasi kuat (**0,78**) antara jarak (`distance_km`) dan durasi pengir
 
 ## Struktur Repositori
 ```text
-├── screenshots/                        # Grafik visualisasi Python & tangkapan layar dashboard
 ├── Food_Delivery_EDA.ipynb             # Notebook Python (cleaning, feature engineering, EDA)
 ├── Food_Delivery_Time_Prediction.pdf   # Slide presentasi lengkap proyek
 ├── Food_Delivery_Dataset.csv           # Dataset yang digunakan
