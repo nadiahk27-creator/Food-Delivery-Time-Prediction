@@ -88,7 +88,8 @@ Terdapat korelasi kuat (**0,78**) antara jarak (`distance_km`) dan durasi pengir
 ---
 
 ## Pratinjau Dashboard
-[![Tableau Dashboard] (https://public.tableau.com/views/Takehometest_17957478830260/Dashboard12?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+[![Tableau Dashboard](https://img.shields.io/badge/Dashboard-Tableau%20Public-E97627?logo=tableau&logoColor=white)](https://public.tableau.com/views/Takehometest_17957478830260/Dashboard12?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+
 [Dashboard Prediksi Waktu Pengiriman Makanan] <img width="776" height="422" alt="image" src="https://github.com/user-attachments/assets/d297596b-1f7c-4d05-8144-2ddbf128773b" />
 
 
